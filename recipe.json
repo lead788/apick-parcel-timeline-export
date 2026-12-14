@@ -1,0 +1,72 @@
+{
+  "id": "apick-parcel-timeline-export",
+  "bin": "parcel-timeline-export",
+  "title": "배송 이력 타임라인 내보내기",
+  "description": "운송장 하나의 전체 배송 이력(시각·위치·단계)을 행 단위로 내려받아 클레임 증빙 표를 만듭니다.",
+  "usage": "<파일.txt|값...>",
+  "input": {
+    "type": "lines",
+    "normalize": "tracking"
+  },
+  "options": [],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/parcel_tracking_auto",
+      "params": {
+        "trackingNumber": "{input}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "택배사",
+      "path": [
+        "carrier.name"
+      ],
+      "scope": "root"
+    },
+    {
+      "name": "순번",
+      "path": [
+        "$index"
+      ]
+    },
+    {
+      "name": "시각",
+      "path": [
+        "time"
+      ]
+    },
+    {
+      "name": "위치",
+      "path": [
+        "location"
+      ]
+    },
+    {
+      "name": "단계",
+      "path": [
+        "carrierStatus"
+      ]
+    },
+    {
+      "name": "설명",
+      "path": [
+        "description"
+      ]
+    }
+  ],
+  "rows": {
+    "path": [
+      "events"
+    ]
+  },
+  "summary": [
+    {
+      "type": "count_by",
+      "col": "단계",
+      "title": "단계별"
+    }
+  ]
+}
